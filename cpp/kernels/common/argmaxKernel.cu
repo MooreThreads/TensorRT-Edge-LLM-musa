@@ -18,7 +18,12 @@
 #include "argmaxKernel.h"
 
 #include <cfloat>
+
+#if defined(__MUSA__)
+#include <musa_fp16.h>
+#else
 #include <cuda_fp16.h>
+#endif
 
 namespace trt_edgellm
 {

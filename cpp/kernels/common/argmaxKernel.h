@@ -18,7 +18,13 @@
 #pragma once
 
 #include <cstdint>
+
+#if defined(__MUSA__)
+#include <musa_runtime.h>
+using cudaStream_t = musaStream_t;
+#else
 #include <cuda_runtime.h>
+#endif
 
 namespace trt_edgellm
 {
